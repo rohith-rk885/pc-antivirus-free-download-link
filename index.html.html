@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8c8dc;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      position: relative;
+      width: 320px;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #ff4081;
+      color: white;
+    }
+
+    #no {
+      position: absolute;
+      background: #eee;
+    }
+
+    #result {
+      display: none;
+    }
+
+    img {
+      width: 220px;
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+    .purple-heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  color: #a020f0; /* purple */
+  animation: floatUp 6s linear forwards;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div id="question">
+      <img class="top-gif" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2FibGRzZW13ejd4cHN6Zmp3YmwyZDNsajVhZWtlcjVxNnV4enlrbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/zUsg4vztaTYEENBWRW/giphy.gif">
+      <h2>Rashika, will you be my Valentine? 💖</h2>
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div id="result">
+      <h1>Haha! Caught you 😈💘</h1>
+      <p>No escape now 😏</p>
+      <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzZqeWNoZmZ6ZDc5NGthMGdjanhzOTc2cmwxMzNhMGt3OXB4c3NlciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/nSQ09bxw13UHMApANb/giphy.gif">
+    </div>
+  </div>
+
+  <script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const question = document.getElementById("question");
+  const result = document.getElementById("result");
+
+  let heartInterval = null;
+
+  // No button escape
+  document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const distance = Math.hypot(
+      e.clientX - (rect.left + rect.width / 2),
+      e.clientY - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 80) {
+      const card = document.querySelector(".card");
+      const maxX = card.offsetWidth - noBtn.offsetWidth;
+      const maxY = card.offsetHeight - noBtn.offsetHeight;
+
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+  });
+
+  // YES click
+  yesBtn.addEventListener("click", () => {
+    question.style.display = "none";
+    result.style.display = "block";
+
+    // Start purple hearts ONLY after YES
+    if (!heartInterval) {
+      heartInterval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "purple-heart";
+        heart.innerHTML = "💜";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 14 + "px";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 300);
+    }
+  });
+</script>
+
+</body>
+</html>
